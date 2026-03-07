@@ -15,7 +15,7 @@ public class AboutController {
         model.addAttribute("version", "1.0");
         model.addAttribute("author", "Vania Rahel Putri Widiyanto");
         model.addAttribute("technologies",
-                List.of("Spring Boot", "Thymeleaf", "Bootstrap", "Java 25"));
+                List.of("Spring Boot", "Thymeleaf", "Tailwind", "Java 25"));
 
         return "about";
     }

@@ -16,6 +16,7 @@ public class ProductService {
 
     public ProductService() {
         // Data dummy — nanti akan diganti database di Week JPA
+        // 1. Simpan data dummy saat aplikasi pertama jalan
         products.add(new Product(1L, "Laptop ASUS", "Elektronik", 12_500_000, 15));
         products.add(new Product(2L, "Mouse Logitech", "Elektronik", 350_000, 50));
         products.add(new Product(3L, "Buku Java Programming", "Buku", 150_000, 30));
@@ -24,22 +25,25 @@ public class ProductService {
         products.add(new Product(6L, "Novel Laskar Pelangi", "Buku", 75_000, 45));
     }
 
+    // 2. Ambil semua produk
     public List<Product> findAll() {
         return products;
     }
-
+    // 3. Cari produk berdasarkan ID
     public Optional<Product> findById(Long id) {
         return products.stream()
                 .filter(p -> p.getId().equals(id))
                 .findFirst();
-    }
+    } //pakai optional karena mungkin produk tidak ditemukan
 
+    // 4. Filter produk berdasarkan kategori
     public List<Product> findByCategory(String category) {
         return products.stream()
                 .filter(p -> p.getCategory().equalsIgnoreCase(category))
                 .toList();
     }
 
+    // 5. Cari produk berdasarkan keyword di nama
     public List<Product> search(String keyword) {
         String lowerKeyword = keyword.toLowerCase();
         return products.stream()
@@ -54,6 +58,7 @@ public class ProductService {
                 .toList();
     }
 
+    // 6. Hitung jumlah produk per kategori
     public Map<String, Long> getCategorySummary() {
         return products.stream()
                 .collect(Collectors.groupingBy(
